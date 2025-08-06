@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>discord.gg/uaee</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url('https://media.discordapp.net/attachments/1386835127958507611/1402495648552583268/R.png?ex=68941f5b&is=6892cddb&hm=f7b083b91dddf2be07561858d3e4f973e27d6300630aa25d1b9c0801dc8537dd&=&format=webp&quality=lossless') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Courier New', Courier, monospace;
+      color: #5a3825; /* بني داكن */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .image-container img {
+      width: 750px;
+      height: auto;
+      border: 2px solid #5a3825; /* إطار بني */
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(90, 56, 37, 0.7); /* ظل بني */
+    }
+
+    .info {
+      margin-top: 20px;
+      font-size: 1.5em;
+      color: #5a3825;
+      text-shadow: 0px 0px 8px #5a3825, 0px 0px 15px #5a3825, 0px 0px 25px #5a3825;
+      letter-spacing: 4.5px;
+      white-space: pre-wrap;
+    }
+
+    .text {
+      margin-top: 20px;
+      font-size: 3em;
+      color: #5a3825;
+      text-shadow: 0px 0px 8px #5a3825, 0px 0px 15px #5a3825, 0px 0px 25px #5a3825;
+      letter-spacing: 4.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="image-container">
+    <img src="https://media.discordapp.net/attachments/1386835127958507611/1402496617436680192/saudi-dance-dancing-man.gif?ex=68942042&is=6892cec2&hm=208ba426205fdc61f708cfb8c74113ed7ebdda5327a041ffd97de61bbc429053&=" alt="Discord Image" />
+  </div>
+
+  <audio autoplay loop>
+    <source src="https://cdn.discordapp.com/attachments/1385208648086851738/1402380033150029936/-__2022.mp3?ex=6893b3ae&is=6892622e&hm=c314d50c8b30b26aa945f08b24966ee67c2a30057ee485f6f0b82aba551b703b&" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <div class="info" id="ip-info">
+    <strong>IP: <span id="ip"></span></strong><br />
+    <span><strong>City:</strong> <span id="city"></span></span><br />
+    <span><strong>Region:</strong> <span id="region"></span></span><br />
+    <span><strong>Country:</strong> <span id="country"></span></span><br />
+    <span><strong>Location:</strong> <span id="loc"></span></span><br />
+    <span><strong>Organization:</strong> <span id="org"></span></span><br />
+    <span><strong>Timezone:</strong> <span id="timezone"></span></span>
+  </div>
+
+  <div class="text">Oops Your server Owned by Uaee</div>
+
+  <script>
+    fetch('https://ipinfo.io/json')
+      .then(response => response.json())
+      .then(data => {
+        delete data.readme;
+        document.getElementById('ip').textContent = data.ip;
+        document.getElementById('city').textContent = data.city;
+        document.getElementById('region').textContent = data.region;
+        document.getElementById('country').textContent = data.country;
+        document.getElementById('loc').textContent = data.loc;
+        document.getElementById('org').textContent = data.org;
+        document.getElementById('timezone').textContent = data.timezone;
+      });
+  </script>
+</body>
+</html>
